@@ -1,0 +1,1 @@
+export default {id:'space',name:'Space World',eyebrow:'BEYOND THE STARS',description:'Launch into a 3D solar system with orbiting planets, a space station and distant galaxies.',colour:0xb8a0ff,ground:0x25234e,accent:0xd1b5ff,features:['Solar system','Moon base','Rocket launch pad','Constellation finder']};
