@@ -1,0 +1,1 @@
+export default {id:'science',name:'Science World',eyebrow:'EXPERIMENT AND DISCOVER',description:'A hands-on science park with glowing energy experiments, a molecule garden and interactive discovery stations.',colour:0x55d8ff,ground:0x294d70,accent:0x80f0ff,features:['Energy lab','Molecule garden','Physics playground','Science challenges']};
