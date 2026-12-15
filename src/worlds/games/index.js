@@ -1,0 +1,1 @@
+export default {id:'games',name:'Games World',eyebrow:'PLAY AND CHALLENGE YOURSELF',description:'A lively arcade world with puzzles, quick challenges and games to play solo or with friends.',colour:0xffd36e,ground:0x49506f,accent:0xffe08a,features:['Puzzle plaza','Arcade alley','Quick challenges','Collect stars']};
