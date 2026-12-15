@@ -1,0 +1,1 @@
+export default {id:'creative-challenge',name:'Creative Challenge',world:'creative',description:'Collect inspiration for your next creation.'}
