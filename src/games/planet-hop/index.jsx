@@ -1,0 +1,1 @@
+export default {id:'planet-hop',name:'Planet Hop',world:'space',description:'Collect stars around the solar system.'}
