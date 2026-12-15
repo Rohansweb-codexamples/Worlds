@@ -1,0 +1,1 @@
+import{WORLDS}from'../worlds';export default function Hud({active,onSelect}){return <nav className="world-nav">{WORLDS.map(w=><button key={w.id} className={active===w.id?'selected':''} onClick={()=>onSelect(w.id)}><i style={{background:'#'+w.colour.toString(16).padStart(6,'0')}}/>{w.name}</button>)}</nav>}
