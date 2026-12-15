@@ -1,0 +1,1 @@
+export default {id:'memory-garden',name:'Memory Garden',world:'nature',description:'Find matching shapes in the garden.'}
