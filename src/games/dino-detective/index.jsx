@@ -1,0 +1,1 @@
+export default {id:'dino-detective',name:'Dino Detective',world:'dinosaurs',description:'Solve a prehistoric mystery.'}
