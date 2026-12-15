@@ -1,0 +1,1 @@
+export default {id:'dinosaurs',name:'Dinosaur World',eyebrow:'PREHISTORIC ADVENTURE',description:'Travel back in time through a prehistoric valley with giant plants, fossils and dinosaur discoveries.',colour:0xffa66b,ground:0x6e8d50,accent:0xffd17d,features:['Dinosaur valley','Fossil dig','Prehistoric jungle','Dino discovery trail']};
