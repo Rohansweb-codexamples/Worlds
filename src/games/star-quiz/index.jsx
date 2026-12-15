@@ -1,0 +1,1 @@
+export default {id:'star-quiz',name:'Star Quiz',world:'science',description:'Which force pulls objects towards Earth?',answers:['Gravity','Magnetism','Sound'],correct:'Gravity'}
