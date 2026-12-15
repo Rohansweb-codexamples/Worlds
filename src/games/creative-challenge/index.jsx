@@ -1,1 +1,1 @@
-export default {id:'creative-challenge',name:'Creative Challenge',world:'creative',description:'Collect inspiration for your next creation.'}
+import Play from './play';export default{id:'creative-challenge',name:'Pixel Studio',world:'creative',description:'Recreate the blueprint using a palette, then unlock a new design brief.',Play};

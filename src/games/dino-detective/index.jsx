@@ -1,1 +1,1 @@
-export default {id:'dino-detective',name:'Dino Detective',world:'dinosaurs',description:'Solve a prehistoric mystery.'}
+import Play from './play';export default{id:'dino-detective',name:'Fossil Frontier',world:'dinosaurs',description:'Lead an archaeological dig, uncover a complete skeleton and identify the dinosaur.',Play};

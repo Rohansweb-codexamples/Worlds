@@ -1,0 +1,1 @@
+import Play from './play';export default{id:'present-patrol',name:'North Pole Delivery',world:'christmas',description:'Race across the snowy village, collect every lost present and get them back to the sleigh.',Play};

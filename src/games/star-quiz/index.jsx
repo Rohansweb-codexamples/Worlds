@@ -1,1 +1,1 @@
-export default {id:'star-quiz',name:'Star Quiz',world:'science',description:'Which force pulls objects towards Earth?',answers:['Gravity','Magnetism','Sound'],correct:'Gravity'}
+import Play from './play';export default{id:'star-quiz',name:'Reactor Rescue',world:'science',description:'Route the energy through the laboratory before the reactor overloads.',Play};

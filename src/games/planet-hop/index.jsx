@@ -1,1 +1,1 @@
-export default {id:'planet-hop',name:'Planet Hop',world:'space',description:'Collect stars around the solar system.'}
+import Play from './play';export default{id:'planet-hop',name:'Orbital Run',world:'space',description:'Navigate a dangerous asteroid field, collect energy cores and reach the jump gate.',Play};

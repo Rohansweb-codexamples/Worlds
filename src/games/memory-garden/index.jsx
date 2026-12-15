@@ -1,1 +1,1 @@
-export default {id:'memory-garden',name:'Memory Garden',world:'nature',description:'Find matching shapes in the garden.'}
+import Play from './play';export default{id:'memory-garden',name:'Wildlife Sanctuary',world:'nature',description:'Restore a damaged habitat, balance the ecosystem and bring wildlife back.',Play};

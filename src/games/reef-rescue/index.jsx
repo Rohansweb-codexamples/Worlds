@@ -1,1 +1,1 @@
-export default {id:'reef-rescue',name:'Reef Rescue',world:'ocean',description:'Help protect the coral reef.'}
+import Play from './play';export default{id:'reef-rescue',name:'Reef Rescue Operation',world:'ocean',description:'Clean the reef, rescue marine life and rebuild coral before the tide turns.',Play};
