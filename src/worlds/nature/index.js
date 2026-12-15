@@ -1,0 +1,1 @@
+export default {id:'nature',name:'Nature World',eyebrow:'WILD AND WONDERFUL',description:'Wander through forests, rivers, wildlife habitats and gardens. Discover how living things connect.',colour:0x83e69a,ground:0x427c56,accent:0xc4f58a,features:['Enchanted forest','Wildlife lookout','River and waterfall','Nature explorer']};
