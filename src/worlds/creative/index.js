@@ -1,0 +1,1 @@
+export default {id:'creative',name:'Creative World',eyebrow:'MAKE YOUR IDEAS REAL',description:'A colourful maker space for building, designing, art, music and imaginative projects.',colour:0xff91c5,ground:0x88618d,accent:0xffb4d7,features:['Build studio','Art garden','Music stage','Design challenges']};
