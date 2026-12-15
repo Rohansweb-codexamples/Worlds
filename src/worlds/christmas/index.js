@@ -1,0 +1,1 @@
+export default {id:'christmas',name:'Christmas World',eyebrow:'THE NORTH POLE',description:'Explore a glowing winter village, meet busy elves and discover festive adventures.',colour:0xffc65c,ground:0xe9f3f7,accent:0xe94b55,link:'https://xmas.rohansweb.co.uk/',features:['Snowy village streets','Santa Tracker scenery','Festive mini-games','Christmas website']};
