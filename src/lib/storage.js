@@ -1,0 +1,1 @@
+const KEY='rohansworlds.stars.v1';export function loadStars(){try{return Number(localStorage.getItem(KEY))||0}catch{return 0}}export function addStars(n){const total=loadStars()+Math.max(0,Math.round(n));try{localStorage.setItem(KEY,String(total))}catch{}return total}
