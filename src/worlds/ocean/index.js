@@ -1,0 +1,1 @@
+export default {id:'ocean',name:'Ocean World',eyebrow:'DIVE INTO DISCOVERY',description:'Dive below the surface into coral reefs, underwater caves and deep-sea habitats.',colour:0x55e0e5,ground:0x087d91,accent:0x8ff7ed,features:['Coral reef','Deep sea trench','Submarine station','Ocean life discovery']};
