@@ -1,0 +1,1 @@
+export default {id:'arcade-rush',name:'Arcade Rush',world:'games',description:'Tap to collect as many stars as you can.'}
