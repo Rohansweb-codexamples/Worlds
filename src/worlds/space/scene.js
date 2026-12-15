@@ -1,0 +1,6 @@
+import * as T from 'three';import{mesh,box,sphere,cylinder,ground}from'../sceneKit';
+export default function build(g){ground(g,36,0x10172f);mesh(g,new T.CircleGeometry(33,64),0x171b3b,0,.02,0,{rx:-Math.PI/2});for(let i=0;i<180;i++){const a=i*2.399,r=5+(i%17)*1.7;sphere(g,Math.cos(a)*r,2+(i%9)*.7,Math.sin(a)*r,.035+(i%3)*.025,0xffffff)}
+const sun=sphere(g,0,4,0,3.2,0xffb64f,{material:{emissive:0xff8b23,emissiveIntensity:1.8}});for(let i=0;i<5;i++){const r=6+i*3.2;mesh(g,new T.TorusGeometry(r,.035,6,100),0x7383bb,0,4,0,{rx:Math.PI/2});const planet=sphere(g,r,4,0,.8+i*.22,[0x67b6e8,0xe7a06a,0x9b84d9,0x62c9a2,0xd5c5a4][i]);planet.userData.orbit={r,speed:.18/(i+1),phase:i*1.3}}
+const station=new T.Group();station.position.set(-14,4,-9);g.add(station);cylinder(station,0,0,0,1.2,1.2,4,0xb8c6d9);box(station,0,0,0,8,.3,1,0x7188a8);for(let s of [-1,1])box(station,s*3,0,0,2.3,.15,4,0x4a83c9);
+cylinder(g,15,2,13,1.2,1.7,4,0x8b94a7);mesh(g,new T.ConeGeometry(1.2,2.8,24),0xdde4f2,15,5.4,13);box(g,15,1.2,13,2.8,.4,2.8,0x64738e);
+return {update:(dt,t)=>{g.children.forEach(o=>{if(o.userData.orbit){const q=o.userData.orbit,a=t*q.speed+q.phase;o.position.set(Math.cos(a)*q.r,4+Math.sin(a*2)*.25,Math.sin(a)*q.r)}});sun.rotation.y=t*.15}}}
