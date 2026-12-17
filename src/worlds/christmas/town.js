@@ -25,12 +25,15 @@ function shop(parent,hitList,data,index){const {name,colour,trim,kind}=data;cons
   if(kind==='post'){for(let i=0;i<5;i++)cube(g,-1.2+i*.55,1.2,-1.2,.42,.5,.35,[0xd7b77b,0xb76d4b][i%2])}
   const hit=new T.Mesh(new T.BoxGeometry(1.9,2.9,1.2),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(0,1.45,4.2);hit.userData.shop=name;g.add(hit);hitList.push(hit);
 }
-export default function buildChristmasTown(parent){const hits=[];
+
+function makeElf(parent,x,z,coat=0x287d62){const g=new T.Group();g.position.set(x,0,z);parent.add(g);const skin=material(0xf2c59e),cloth=material(coat),dark=material(0x39434b);const torso=new T.Mesh(new T.CapsuleGeometry(.34,.65,3,7),cloth);torso.position.y=1.12;g.add(torso);const head=new T.Mesh(new T.SphereGeometry(.31,12,10),skin);head.position.y=1.92;g.add(head);const hat=new T.Mesh(new T.ConeGeometry(.34,.78,9),material(0xc94e50));hat.position.y=2.48;g.add(hat);const pom=new T.Mesh(new T.SphereGeometry(.12,8,6),material(0xfff2d9));pom.position.y=2.86;g.add(pom);const arms=[],legs=[];for(const side of [-1,1]){const arm=new T.Mesh(new T.CapsuleGeometry(.105,.48,3,6),cloth);arm.position.set(side*.43,1.22,0);g.add(arm);arms.push(arm);const leg=new T.Mesh(new T.CapsuleGeometry(.12,.46,3,6),dark);leg.position.set(side*.17,.38,0);g.add(leg);legs.push(leg)}return{group:g,arms,legs};}
+function addElfBand(parent){const stage=new T.Group();stage.position.set(0,0,25);parent.add(stage);cube(stage,0,.45,0,19,.9,7,0x754832);cube(stage,0,.98,0,19,.18,7.2,0xd8ad72);cube(stage,0,1.55,-3.35,19,3.1,.45,0x9c3d45);cube(stage,0,3.25,-3.35,19,.4,.5,0xe4bd73);for(let i=0;i<9;i++){const bulb=new T.Mesh(new T.SphereGeometry(.16,10,8),new T.MeshStandardMaterial({color:[0xffd36b,0xff7284,0x7adfff][i%3],emissive:[0xffa928,0xc51b43,0x167fa8][i%3],emissiveIntensity:1.7}));bulb.position.set(-8+i*2,2.9,-3.02);stage.add(bulb)}const sign=new T.Mesh(new T.PlaneGeometry(8,.9),label('THE ELF JAM BAND','#fff0d8','#29434b'));sign.position.set(0,3.7,-3.02);stage.add(sign);for(let i=0;i<5;i++){const elf=makeElf(stage,-7+i*3.5,0,[0x2d8564,0xb74c55,0x426e9b,0x9c6caa,0x2d8564][i]);elf.group.position.y=1.1;const instrument=new T.Mesh(i===1||i===3?new T.SphereGeometry(.55,12,10):new T.CylinderGeometry(.25,.25,.55,12),material(0xd5a34e));instrument.position.set(.45,1.1,.25);elf.group.add(instrument);stage.userData.band??=[];stage.userData.band.push(elf)}return stage}
+\nexport default function buildChristmasTown(parent){const hits=[];
   // Continuous ground, paved high street and pedestrian square.
-  cube(parent,0,-.42,0,90,.8,90,0x6f9b69);
+  cube(parent,0,-.42,0,150,.8,150,0x6f9b69);
   cube(parent,0,.015,4,12,.12,70,0x555b60); // road
-  cube(parent,0,.09,-1,34,.16,26,0xd4c8b5); // town square
-  for(let i=0;i<18;i++){const x=(i%6-2.5)*5.2,z=-10+Math.floor(i/6)*5.5;cube(parent,x,.19,z,4.9,.08,5.1,i%2?0xc8bca9:0xe1d8c9)}
+  cube(parent,0,.09,-1,58,.16,48,0xd4c8b5); // town square
+  for(let i=0;i<60;i++){const x=(i%10-4.5)*5.6,z=-20+Math.floor(i/10)*7;cube(parent,x,.19,z,5.3,.08,6.7,i%2?0xc8bca9:0xe1d8c9)}
   // Main row of colourful, ordinary high-street shops.
   const shops=[['TOY SHOP',0xe5b84f,0xb8484c,'toy'],['BAKERY',0xd78a62,0x7c4a3c,'bakery'],['BOOK SHOP',0x6488ad,0x354e70,'books'],['POST OFFICE',0xc94f55,0x8e313a,'post'],['GIFT WRAP',0x5e9c7c,0x28634b,'gifts']];
   shops.forEach((s,i)=>shop(parent,hits,{name:s[0],colour:s[1],trim:s[2],kind:s[3]},i));
@@ -45,9 +48,9 @@ export default function buildChristmasTown(parent){const hits=[];
   for(let i=0;i<5;i++){const roll=new T.Mesh(new T.CylinderGeometry(.22,.22,2.8,16),material([0xd94d5c,0x4e9c70,0x438ebc,0xe7b84c,0xa77ac8][i]));roll.rotation.z=Math.PI/2;roll.position.set(-1.8+i*.9,2.05,.1);wrap.add(roll);const core=new T.Mesh(new T.CylinderGeometry(.06,.06,2.9,10),material(0xf4e9d5));core.rotation.z=Math.PI/2;core.position.copy(roll.position);wrap.add(core)}
   for(let i=0;i<4;i++){const sheet=cube(wrap,-1.5+i*.9,.86,1.35,1.2,.04,.8,[0xf1d66b,0x78b9d4,0xe98b9b,0x8ac69a][i]);sheet.rotation.y=i*.2}
   // Street lamps, benches and tree-lined pavements.
-  for(const z of [-23,-13,-3,7,17,27]){tree(parent,-29,z,1.2,false);tree(parent,29,z,1.2,false);lamp(parent,-20,z);lamp(parent,20,z)}
+  for(const z of [-22,-8,8,24,40]){lamp(parent,-27,z);lamp(parent,27,z)}
   for(const x of [-11,11]){cube(parent,x,.65,11,3,.25,1.1,0x8c6549);for(const dx of [-1.1,1.1])cube(parent,x+dx,.3,11,.12,.7,.12,0x4a443e)}
-  // Festive strings between shop fronts.
+  const stage=addElfBand(parent);const walkers=[makeElf(parent,-18,13,0x2d8564),makeElf(parent,18,12,0xb74c55),makeElf(parent,-12,31,0x426e9b),makeElf(parent,12,34,0x9c6caa)];const routes=[[[-18,13],[-12,7],[-5,12],[-10,20]],[[18,12],[12,7],[6,13],[11,21]],[[-12,31],[-19,26],[-15,18],[-7,26]],[[12,34],[19,29],[16,21],[7,29]]];for(let i=0;i<58;i++){const side=i%4,spread=(i%15)*4.2,offset=Math.floor(i/4)*3.4;let x=0,z=0;if(side===0){x=-49-offset;z=-48+spread}else if(side===1){x=49+offset;z=-46+spread}else if(side===2){x=-48+spread;z=-53-offset}else{x=-48+spread;z=52+offset}tree(parent,x,z,1.2+(i%4)*.2,false)}\n  // Festive strings between shop fronts.
   for(let i=0;i<4;i++){const x=-20+i*10;const wire=new T.Mesh(new T.CylinderGeometry(.025,.025,9,6),material(0x37454a));wire.position.set(x,6.8,-7);wire.rotation.z=Math.PI/2;parent.add(wire);for(let j=0;j<7;j++){const bulb=new T.Mesh(new T.SphereGeometry(.12,8,6),new T.MeshStandardMaterial({color:[0xffd16b,0xff7184,0x7bd9ff][j%3],emissive:[0xffad25,0xb90031,0x006c9d][j%3],emissiveIntensity:1.5}));bulb.position.set(x-4+j*1.3,6.55,-7);parent.add(bulb)}}
-  return {hits};
+  const player=makeElf(parent,0,15,0x2d8564);player.group.scale.setScalar(1.12);return {hits,player,update:(dt,t)=>{walkers.forEach((elf,i)=>{const route=routes[i],phase=(t*.095+i*.23)%1*route.length,n=Math.floor(phase),p=phase-n,a=route[n],b=route[(n+1)%route.length];elf.group.position.set(a[0]+(b[0]-a[0])*p,0,a[1]+(b[1]-a[1])*p);elf.group.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);elf.legs.forEach((leg,j)=>leg.rotation.x=Math.sin(t*7+i+j*Math.PI)*.55);elf.arms.forEach((arm,j)=>arm.rotation.x=Math.sin(t*7+i+j*Math.PI)*.25)});stage.userData.band?.forEach((elf,i)=>{elf.arms.forEach((arm,j)=>arm.rotation.z=Math.sin(t*5+i+j)*.55);elf.group.position.y=1.1+Math.abs(Math.sin(t*2+i))*.12})}};
 }
