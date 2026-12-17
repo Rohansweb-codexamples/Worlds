@@ -1,4 +1,4 @@
-import{useEffect,useRef}from'react';import* as THREE from'three';import{WORLD_SCENES}from'./scenes';import{mat}from'../three/helpers';import buildChristmasTown from'./christmas/town';
+import{useEffect,useRef}from'react';import* as THREE from'three';import{WORLD_SCENES}from'./scenes';import buildChristmasTown from'./christmas/town';
 export default function WorldScene({activeWorld,enteredWorld=false,onSelect,onSelectShop}) {
  const host=useRef(null),api=useRef(null);
  useEffect(()=>{

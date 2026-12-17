@@ -37,7 +37,7 @@ export default function buildChristmasTown(parent){const hits=[];
   // Homes and town buildings behind the shops.
   for(let i=0;i<6;i++){const x=(i-2.5)*12;const col=[0xe7d7bd,0xd4a5a0,0xb9c9d2,0xe5c78d][i%4];cube(parent,x,2.5,-25,8,5,7,col);const roof=new T.Mesh(new T.ConeGeometry(6.1,3.1,4),material([0x754b43,0x465d6d,0x765a49][i%3]));roof.position.set(x,6.45,-25);roof.rotation.y=Math.PI/4;parent.add(roof);for(const dx of [-2,2]){cube(parent,x+dx,2.9,-21.42,1.45,1.7,.12,0x8bc8d8,{emissive:0x6a9ba5,emissiveIntensity:.35});cube(parent,x+dx,2.9,-21.32,.08,1.8,.1,0xf1e4ca)}}
   // Huge decorated tree in the centre, with a proper star and piles of gifts.
-  tree(parent,0,1,1.9,true);const star=new T.Mesh(new T.OctahedronGeometry(.85,0),new T.MeshStandardMaterial({color:0xffdf79,emissive:0xffb82e,emissiveIntensity:2}));star.position.set(0,23,1);parent.add(star);
+  tree(parent,0,1,1.9,true);const star=new T.Mesh(new T.OctahedronGeometry(.85,0),new T.MeshStandardMaterial({color:0xffdf79,emissive:0xffb82e,emissiveIntensity:2}));star.position.set(0,17.2,1);parent.add(star);
   for(let i=0;i<28;i++){const a=i*2.399,r=2.3+(i%5)*.55;const orb=new T.Mesh(new T.SphereGeometry(.22,12,10),material([0xd94f60,0xffd36b,0x4da6c9,0xf5e6c5][i%4],{metalness:.2}));orb.position.set(Math.cos(a)*r,3+(i%9)*1.55,1+Math.sin(a)*r);parent.add(orb)}
   for(let i=0;i<18;i++)present(parent,-5+(i%6)*2,.2,5+Math.floor(i/6)*1.7,.9,[0xd94d5c,0x438ebc,0x4e9c70,0xe7b84c][i%4],i*.31);
   // Rolls of wrapping paper and loose sheets around a gift-wrapping stall.
